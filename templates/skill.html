@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ skill.name }}{% endblock %}
+
+{% block content %}
+<div class="skill-page">
+    
+    <a href="{{ url_for('main.dashboard') }}" class="back-link">← Back to Dashboard</a>
+    
+    <header class="skill-header">
+        <h1>{{ skill.name }}</h1>
+        <p class="skill-description">{{ skill.description }}</p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ skill.progress_percent }}%"></div>
+        </div>
+        <span class="progress-text">{{ skill.progress_percent }}% complete</span>
+    </header>
+    
+    <!-- Theory Section -->
+    <section class="theory-section">
+        <h2>📚 Theory</h2>
+        <div class="theory-content">
+            {% for point in theory_points %}
+            <div class="theory-point">
+                <span class="bullet">▸</span>
+                <div>
+                    <strong>{{ point.title }}</strong>
+                    <p>{{ point.content }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    
+    <!-- Labs Section -->
+    <section class="labs-section">
+        <h2>🧪 Hands-On Labs</h2>
+        <p class="labs-intro">Complete these labs to master this skill. Click the external link to do the lab, then mark it complete when finished.</p>
+        
+        <div class="labs-list">
+            {% for lab in skill.labs %}
+            <div class="lab-card {% if lab.completed %}completed{% endif %}">
+                <div class="lab-info">
+                    <h3>{{ lab.name }}</h3>
+                    <div class="lab-meta">
+                        <span class="platform">{{ lab.platform }}</span>
+                        <span class="difficulty difficulty-{{ lab.difficulty|lower }}">{{ lab.difficulty }}</span>
+                    </div>
+                </div>
+                
+                <div class="lab-actions">
+                    <a href="{{ lab.url }}" target="_blank" rel="noopener" class="btn btn-outline">Open Lab ↗</a>
+                    
+                    {% if lab.completed %}
+                        <form action="{{ url_for('main.uncomplete_lab', lab_id=lab.id) }}" method="POST" class="inline-form">
+                            <button type="submit" class="btn btn-secondary">↩ Undo</button>
+                        </form>
+                        <span class="completed-badge">✓ Done</span>
+                    {% else %}
+                        <form action="{{ url_for('main.complete_lab', lab_id=lab.id) }}" method="POST" class="inline-form">
+                            <button type="submit" class="btn btn-success">Mark Complete ✓</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    
+</div>
+{% endblock %}
+Lab links are not working from these
+

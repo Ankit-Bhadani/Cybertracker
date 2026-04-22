@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Progress{% endblock %}
+
+{% block content %}
+<div class="progress-page">
+    
+    <h1>📊 Your Progress</h1>
+    
+    <!-- Streak and Stats -->
+    <section class="streak-section">
+        <div class="streak-card">
+            <div class="streak-fire">🔥</div>
+            <div class="streak-number">{{ progress.current_streak }}</div>
+            <div class="streak-label">Current Streak</div>
+        </div>
+        <div class="streak-stats">
+            <div class="mini-stat">
+                <span class="mini-value">{{ progress.longest_streak }}</span>
+                <span class="mini-label">Longest Streak</span>
+            </div>
+            <div class="mini-stat">
+                <span class="mini-value">{{ progress.total_labs_completed }}</span>
+                <span class="mini-label">Total Labs Done</span>
+            </div>
+            <div class="mini-stat">
+                <span class="mini-value">{{ completed_skills }}/{{ total_skills }}</span>
+                <span class="mini-label">Skills Mastered</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Recent Activity -->
+    {% if recent_labs %}
+    <section class="recent-section">
+        <h2>🕐 Recent Completions</h2>
+        <ul class="recent-list">
+            {% for lab in recent_labs %}
+            <li>
+                <span class="recent-name">{{ lab.name }}</span>
+                <span class="recent-skill">{{ lab.skill.name }}</span>
+                <span class="recent-date">{{ lab.completed_at.strftime('%b %d') if lab.completed_at else '' }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+    
+    <!-- Skill Progress -->
+    <section class="skills-progress">
+        <h2>🎯 Skill Breakdown</h2>
+        <div class="skills-list">
+            {% for skill in skills %}
+            <div class="skill-progress-item">
+                <div class="skill-progress-header">
+                    <span class="skill-name">{{ skill.name }}</span>
+                    <span class="skill-status">
+                        {% if skill.is_completed %}✓ Complete{% elif skill.is_unlocked %}In Progress{% else %}🔒 Locked{% endif %}
+                    </span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ skill.progress_percent }}%"></div>
+                </div>
+                <span class="progress-text">{{ skill.progress_percent }}%</span>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    
+</div>
+{% endblock %}

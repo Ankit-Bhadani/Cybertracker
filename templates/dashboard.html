@@ -1,34 +1,80 @@
-<h2>Dashboard</h2>
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
 
-<h3>Tasks</h3>
-<form method="POST" action="/add_task">
-    <input name="task" placeholder="New Task">
-    <button>Add</button>
-</form>
-
-<ul>
-{% for task in tasks %}
-    <li>
-        {{ task.task }} - {{ "Done" if task.completed else "Pending" }}
-        <a href="/complete_task/{{ task.id }}">Complete</a>
-    </li>
-{% endfor %}
-</ul>
-
-<h3>Daily Log</h3>
-<form method="POST" action="/log_day">
-    <input name="learned" placeholder="What did you learn?">
-    <input name="practiced" placeholder="What did you practice?">
-    <input name="difficulty" placeholder="1-5">
-    <button>Submit</button>
-</form>
-
-<h3>Outputs</h3>
-<form method="POST" action="/add_output">
-    <input name="name" placeholder="Project/Writeup name">
-    <select name="type">
-        <option value="project">Project</option>
-        <option value="writeup">Writeup</option>
-    </select>
-    <button>Add</button>
-</form>
+{% block content %}
+<div class="dashboard">
+    
+    <!-- Stats Overview -->
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-value">{{ progress.current_streak }}</div>
+            <div class="stat-label">Day Streak</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-value">{{ completed_skills }}/{{ total_skills }}</div>
+            <div class="stat-label">Skills Mastered</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🧪</div>
+            <div class="stat-value">{{ completed_labs }}/{{ total_labs }}</div>
+            <div class="stat-label">Labs Completed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-value">{{ overall_progress }}%</div>
+            <div class="stat-label">Overall Progress</div>
+        </div>
+    </section>
+    
+    <!-- Current Focus -->
+    {% if current_skill %}
+    <section class="current-focus">
+        <h2>📍 Current Focus</h2>
+        <div class="focus-card">
+            <h3>{{ current_skill.name }}</h3>
+            <p>{{ current_skill.description }}</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ current_skill.progress_percent }}%"></div>
+            </div>
+            <span class="progress-text">{{ current_skill.progress_percent }}% complete</span>
+            <a href="{{ url_for('main.skill_detail', skill_id=current_skill.id) }}" class="btn btn-primary">Continue Learning →</a>
+        </div>
+    </section>
+    {% else %}
+    <section class="current-focus">
+        <h2>🎉 Congratulations!</h2>
+        <div class="focus-card completed">
+            <p>You've completed all available skills! Check back for new content.</p>
+        </div>
+    </section>
+    {% endif %}
+    
+    <!-- Learning Path -->
+    <section class="learning-path">
+        <h2>🗺️ Learning Path</h2>
+        <div class="path-grid">
+            {% for skill in skills %}
+            <div class="path-card {% if skill.is_completed %}completed{% elif skill.is_unlocked %}unlocked{% else %}locked{% endif %}">
+                <div class="path-number">{{ skill.order }}</div>
+                <h3>{{ skill.name }}</h3>
+                <p>{{ skill.description[:80] }}{% if skill.description|length > 80 %}...{% endif %}</p>
+                
+                {% if skill.is_completed %}
+                    <span class="badge badge-success">✓ Completed</span>
+                {% elif skill.is_unlocked %}
+                    <div class="progress-bar small">
+                        <div class="progress-fill" style="width: {{ skill.progress_percent }}%"></div>
+                    </div>
+                    <a href="{{ url_for('main.skill_detail', skill_id=skill.id) }}" class="btn btn-small">Start</a>
+                {% else %}
+                    <span class="badge badge-locked">🔒 Locked</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    
+</div>
+{% endblock %}
