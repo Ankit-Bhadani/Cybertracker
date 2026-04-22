@@ -6,47 +6,47 @@
       "description": "Understand how data travels across networks – the foundation of all cybersecurity.",
       "theory": [
         {
-          "title": "What is a Network?",
-          "content": "A network is a group of connected devices that can share data. The internet is the largest network, connecting billions of devices worldwide."
+            "title": "What is a Network?",
+            "content": "A network connects devices so they can share data. The internet is a global network of networks. Every website, app, and service relies on this communication."
         },
         {
-          "title": "IP Addresses",
-          "content": "Every device on a network has a unique IP address (e.g., 192.168.1.1). IPv4 uses 32 bits; IPv6 uses 128 bits to support more devices."
+            "title": "IP Addresses (Identity of Devices)",
+            "content": "Every device has an IP address like a home address. Example: 192.168.1.1. Attackers use IPs to locate targets and scan for weaknesses."
         },
         {
-          "title": "TCP vs UDP",
-          "content": "TCP is reliable and ordered (used for web browsing, email). UDP is faster but unreliable (used for video streaming, gaming)."
+            "title": "TCP vs UDP (Speed vs Reliability)",
+            "content": "TCP ensures data arrives correctly (used in web browsing). UDP is faster but doesn't guarantee delivery (used in streaming and gaming)."
         },
         {
-          "title": "Ports",
-          "content": "Ports are virtual doors on a device. Common ports: 80 (HTTP), 443 (HTTPS), 22 (SSH), 21 (FTP). Attackers scan for open ports to find vulnerabilities."
+            "title": "Ports (Entry Points)",
+            "content": "Ports are like doors on a system. Example: 80 (HTTP), 443 (HTTPS), 22 (SSH). Hackers scan ports to find open services."
         },
         {
-          "title": "DNS (Domain Name System)",
-          "content": "DNS translates human-readable domains (google.com) into IP addresses. It's like the internet's phonebook."
+            "title": "DNS (Internet Phonebook)",
+            "content": "DNS converts domain names (google.com) into IP addresses. Attacks like DNS spoofing can redirect users to fake sites."
         },
         {
-          "title": "Why This Matters",
-          "content": "Understanding networking helps you analyze traffic, detect intrusions, configure firewalls, and understand how attacks propagate."
+            "title": "Real-World Use",
+            "content": "You will analyze traffic, scan networks, detect intrusions, and understand how attackers move across systems."
         }
-      ],
+        ],
       "labs": [
         {
           "name": "What is Networking?",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/whatisnetworking)",
+          "url": "https://tryhackme.com/room/whatisnetworking",
           "difficulty": "Easy"
         },
         {
           "name": "Intro to LAN",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/introtolan)",
+          "url": "https://tryhackme.com/room/introtolan",
           "difficulty": "Easy"
         },
         {
           "name": "Networking Tools",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/yourfirstnetworktool)",
+          "url": "https://tryhackme.com/room/yourfirstnetworktool",
           "difficulty": "Easy"
         }
       ]
@@ -57,47 +57,47 @@
       "description": "Master the command line – the primary interface for security professionals.",
       "theory": [
         {
-          "title": "Why Linux?",
-          "content": "Most servers, security tools, and hacking operating systems run Linux. Command-line proficiency is essential for cybersecurity work."
+            "title": "Why Linux?",
+            "content": "Most servers and hacking tools run on Linux. If you can't use the terminal, you can't do cybersecurity effectively."
         },
         {
-          "title": "Basic Navigation",
-          "content": "pwd (print working directory), ls (list files), cd (change directory), cat (view file contents), mkdir/rmdir (create/remove directories)."
+            "title": "Navigation Basics",
+            "content": "pwd (where am I), ls (list files), cd (move folders). These are your daily tools."
         },
         {
-          "title": "File Permissions",
-          "content": "Linux uses read (r), write (w), execute (x) permissions for owner, group, and others. chmod changes permissions; chown changes ownership."
+            "title": "File Permissions (Security Core)",
+            "content": "Files have read (r), write (w), execute (x) permissions. Misconfigured permissions often lead to privilege escalation."
         },
         {
-          "title": "Essential Commands",
-          "content": "grep (search text), find (locate files), ps/top (view processes), netstat/ss (view network connections), sudo (run as admin)."
+            "title": "Important Commands",
+            "content": "grep (search), find (locate), ps/top (processes), netstat (connections), sudo (admin access)."
         },
         {
-          "title": "Piping and Redirection",
-          "content": "Use | to send output of one command to another. Use > to write to a file, >> to append. Example: cat file.txt | grep 'password'"
+            "title": "Pipes & Redirection",
+            "content": "Use | to chain commands and > to write output. Example: cat users.txt | grep admin"
         },
         {
-          "title": "Why This Matters",
-          "content": "Attackers and defenders both operate in terminals. You'll use Linux to run tools, analyze logs, configure systems, and conduct investigations."
+            "title": "Real-World Use",
+            "content": "You’ll analyze logs, run tools, exploit systems, and investigate incidents using the command line."
         }
-      ],
+        ],
       "labs": [
         {
           "name": "Linux Fundamentals Part 1",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/linuxfundamentalspart1)",
+          "url": "https://tryhackme.com/room/linuxfundamentalspart1",
           "difficulty": "Easy"
         },
         {
           "name": "Linux Fundamentals Part 2",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/linuxfundamentalspart2)",
+          "url": "https://tryhackme.com/room/linuxfundamentalspart2",
           "difficulty": "Easy"
         },
         {
           "name": "Bandit Wargame (Levels 0-10)",
           "platform": "OverTheWire",
-          "url": "[overthewire.org](https://overthewire.org/wargames/bandit/)",
+          "url": "https://overthewire.org/wargames/bandit/",
           "difficulty": "Easy"
         }
       ]
@@ -108,47 +108,47 @@
       "description": "Learn how web apps work and how attackers exploit them.",
       "theory": [
         {
-          "title": "How the Web Works",
-          "content": "Browsers send HTTP requests to servers, which respond with HTML/CSS/JS. Understanding this flow reveals where vulnerabilities occur."
+            "title": "How Websites Work",
+            "content": "Your browser sends HTTP requests, servers respond with data. Attacks happen during this communication."
         },
         {
-          "title": "HTTP Methods",
-          "content": "GET retrieves data (parameters in URL). POST sends data (in request body). PUT updates; DELETE removes. Each can be exploited differently."
+            "title": "HTTP Methods",
+            "content": "GET (fetch), POST (send), PUT (update), DELETE (remove). Manipulating these can break apps."
         },
         {
-          "title": "Cookies and Sessions",
-          "content": "Cookies store data in your browser (e.g., session IDs). Stealing cookies can hijack user sessions. HttpOnly and Secure flags protect them."
+            "title": "Sessions & Cookies",
+            "content": "Websites track users using cookies. If stolen, attackers can hijack accounts."
         },
         {
-          "title": "Common Vulnerabilities",
-          "content": "SQL Injection: malicious database queries. XSS: injecting scripts into pages. CSRF: tricking users into unwanted actions. IDOR: accessing unauthorized resources."
+            "title": "Common Attacks",
+            "content": "SQL Injection (database control), XSS (run scripts), CSRF (force actions), IDOR (access others' data)."
         },
         {
-          "title": "OWASP Top 10",
-          "content": "The industry-standard list of critical web security risks. Includes injection, broken authentication, security misconfigurations, and more."
+            "title": "OWASP Top 10",
+            "content": "The most critical web vulnerabilities used in real-world attacks."
         },
         {
-          "title": "Why This Matters",
-          "content": "Web apps are the most common attack surface. Understanding web security is essential for penetration testing, bug bounties, and secure development."
+            "title": "Real-World Use",
+            "content": "Used in bug bounty, penetration testing, and securing web apps."
         }
-      ],
+        ],
       "labs": [
         {
           "name": "How Websites Work",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/howwebsiteswork)",
+          "url": "https://tryhackme.com/room/howwebsiteswork",
           "difficulty": "Easy"
         },
         {
           "name": "OWASP Top 10",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/owasptop10)",
+          "url": "https://tryhackme.com/room/owasptop10",
           "difficulty": "Medium"
         },
         {
           "name": "SQL Injection",
           "platform": "PortSwigger",
-          "url": "[portswigger.net](https://portswigger.net/web-security/sql-injection)",
+          "url": "https://portswigger.net/web-security/sql-injection",
           "difficulty": "Medium"
         }
       ]
@@ -159,47 +159,47 @@
       "description": "Understand encryption, hashing, and how secrets are protected.",
       "theory": [
         {
-          "title": "Encryption vs Hashing",
-          "content": "Encryption is reversible (data can be decrypted with a key). Hashing is one-way (used for password storage, integrity checks). Both are crucial in security."
+            "title": "Encryption vs Hashing",
+            "content": "Encryption can be reversed. Hashing cannot. Passwords should be hashed, not encrypted."
         },
         {
-          "title": "Symmetric Encryption",
-          "content": "Same key encrypts and decrypts. Fast but requires secure key sharing. Examples: AES, DES, Blowfish."
+            "title": "Symmetric Encryption",
+            "content": "Same key for encrypt/decrypt. Fast but risky if key is leaked."
         },
         {
-          "title": "Asymmetric Encryption",
-          "content": "Uses public/private key pairs. Public key encrypts; private key decrypts. Enables secure communication without sharing secrets. Examples: RSA, ECC."
+            "title": "Asymmetric Encryption",
+            "content": "Public key encrypts, private key decrypts. Used in HTTPS and secure communication."
         },
         {
-          "title": "Hashing Algorithms",
-          "content": "MD5 and SHA-1 are broken (vulnerable to collisions). Use SHA-256 or bcrypt/scrypt for passwords. Hashes should be salted to prevent rainbow table attacks."
+            "title": "Hashing",
+            "content": "MD5/SHA1 are broken. Use SHA-256, bcrypt. Always add salt."
         },
         {
-          "title": "TLS/SSL",
-          "content": "Secures web traffic (HTTPS). Uses asymmetric crypto for key exchange, then symmetric for data transfer. Certificates verify server identity."
+            "title": "TLS/HTTPS",
+            "content": "Encrypts web traffic. Prevents eavesdropping and tampering."
         },
         {
-          "title": "Why This Matters",
-          "content": "Cryptography protects data in transit and at rest. Understanding it helps you spot weak implementations and protect sensitive information."
+            "title": "Real-World Use",
+            "content": "Protects passwords, communications, and sensitive data."
         }
-      ],
+        ],
       "labs": [
         {
           "name": "Cryptography for Dummies",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/cryptographyfordummies)",
+          "url": "https://tryhackme.com/room/cryptographyfordummies",
           "difficulty": "Easy"
         },
         {
           "name": "Hashing - Crypto 101",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/hashingcrypto101)",
+          "url": "https://tryhackme.com/room/hashingcrypto101",
           "difficulty": "Easy"
         },
         {
           "name": "Crack The Hash",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/crackthehash)",
+          "url": "https://tryhackme.com/room/crackthehash",
           "difficulty": "Medium"
         }
       ]
@@ -210,47 +210,47 @@
       "description": "Learn to gather information before an attack – the first phase of hacking.",
       "theory": [
         {
-          "title": "What is Recon?",
-          "content": "Reconnaissance is information gathering about a target before attacking. It's the first phase of the cyber kill chain and penetration testing."
+            "title": "What is Recon?",
+            "content": "Gathering information about a target before attacking."
         },
         {
-          "title": "Passive vs Active Recon",
-          "content": "Passive: no direct contact with target (WHOIS, Google dorking, social media). Active: direct interaction (port scanning, banner grabbing). Active is detectable."
+            "title": "Passive vs Active",
+            "content": "Passive = no contact. Active = direct interaction (detectable)."
         },
         {
-          "title": "OSINT (Open Source Intelligence)",
-          "content": "Gathering publicly available info: social media, company websites, leaked databases, public records. Often reveals passwords, emails, infrastructure details."
+            "title": "OSINT",
+            "content": "Using public data like social media, domains, leaks."
         },
         {
-          "title": "Key Tools",
-          "content": "Nmap (port scanning), theHarvester (email/domain info), Shodan (internet-connected devices), WHOIS (domain registration), Google Dorks (advanced search queries)."
+            "title": "Key Tools",
+            "content": "Nmap, Shodan, theHarvester, WHOIS, Google Dorks."
         },
         {
-          "title": "Subdomain Enumeration",
-          "content": "Finding subdomains (dev.example.com, staging.example.com) often reveals forgotten or vulnerable servers. Tools: Sublist3r, Amass, crt.sh."
+            "title": "Subdomains",
+            "content": "Hidden servers often exist under subdomains."
         },
         {
-          "title": "Why This Matters",
-          "content": "Good recon dramatically increases attack success. Defenders use the same techniques to understand their exposed attack surface."
+            "title": "Real-World Use",
+            "content": "Recon is 70% of hacking success."
         }
-      ],
+        ],
       "labs": [
         {
           "name": "Passive Reconnaissance",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/passiverecon)",
+          "url": "https://tryhackme.com/room/passiverecon",
           "difficulty": "Easy"
         },
         {
           "name": "Active Reconnaissance",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/activerecon)",
+          "url": "https://tryhackme.com/room/activerecon",
           "difficulty": "Easy"
         },
         {
           "name": "Google Dorking",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/googledorking)",
+          "url": "https://tryhackme.com/room/googledorking",
           "difficulty": "Easy"
         }
       ]
@@ -261,47 +261,47 @@
       "description": "Discover and assess security weaknesses in systems.",
       "theory": [
         {
-          "title": "What is Vulnerability Scanning?",
-          "content": "Automated tools that probe systems for known weaknesses (outdated software, misconfigurations, default credentials). Different from penetration testing, which exploits vulnerabilities."
+            "title": "What is Scanning?",
+            "content": "Automatically finding weaknesses in systems."
         },
         {
-          "title": "CVEs (Common Vulnerabilities and Exposures)",
-          "content": "Standardized identifiers for known vulnerabilities (e.g., CVE-2021-44228 for Log4Shell). Scanners check systems against CVE databases."
+            "title": "CVEs",
+            "content": "Public database of known vulnerabilities."
         },
         {
-          "title": "Types of Scans",
-          "content": "Network scans (infrastructure). Web application scans. Authenticated vs unauthenticated scans. Authenticated scans find more issues but need credentials."
+            "title": "Scan Types",
+            "content": "Network, web, authenticated, unauthenticated."
         },
         {
-          "title": "Key Tools",
-          "content": "Nmap (port scanning, service detection). Nessus (comprehensive vulnerability scanner). Nikto (web server scanner). OpenVAS (free enterprise scanner)."
+            "title": "Tools",
+            "content": "Nmap, Nessus, Nikto, OpenVAS."
         },
         {
-          "title": "Understanding Results",
-          "content": "Scanners report severity (Critical/High/Medium/Low). False positives are common – always verify findings manually. CVSS scores indicate severity."
+            "title": "Results",
+            "content": "Not all results are real—verify manually."
         },
         {
-          "title": "Why This Matters",
-          "content": "Vulnerability scanning is a core skill for security analysts and penetration testers. It identifies low-hanging fruit before attackers do."
+            "title": "Real-World Use",
+            "content": "Used by both attackers and defenders."
         }
-      ],
+        ],
       "labs": [
         {
           "name": "Nmap",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/furthernmap)",
+          "url": "https://tryhackme.com/room/furthernmap",
           "difficulty": "Medium"
         },
         {
           "name": "Nmap Live Host Discovery",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/nmap01)",
+          "url": "https://tryhackme.com/room/nmap01",
           "difficulty": "Medium"
         },
         {
           "name": "Vulnerabilities 101",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/dvwa)",
+          "url": "https://tryhackme.com/room/dvwa",
           "difficulty": "Easy"
         }
       ]
@@ -312,47 +312,47 @@
       "description": "Learn to exploit vulnerabilities and gain access to systems.",
       "theory": [
         {
-          "title": "What is Exploitation?",
-          "content": "Using a vulnerability to gain unauthorized access or execute code. This is where theoretical security knowledge becomes practical."
+            "title": "What is Exploitation?",
+            "content": "Using a vulnerability to gain access."
         },
         {
-          "title": "Metasploit Framework",
-          "content": "The most popular exploitation framework. Contains exploits, payloads, and auxiliary modules. Essential tool for penetration testers."
+            "title": "Metasploit",
+            "content": "Framework with ready-made exploits and payloads."
         },
         {
-          "title": "Exploit Types",
-          "content": "Remote exploits (attack over network). Local exploits (require system access). Web exploits (SQLi, XSS, RCE). Privilege escalation (user → admin)."
+            "title": "Exploit Types",
+            "content": "Remote, local, web-based, privilege escalation."
         },
         {
-          "title": "Payloads and Shells",
-          "content": "Payload: code executed after successful exploit. Reverse shell: target connects back to attacker. Bind shell: attacker connects to target. Meterpreter: advanced payload with many features."
+            "title": "Payloads",
+            "content": "Code executed after exploitation (e.g., reverse shell)."
         },
         {
-          "title": "Post-Exploitation",
-          "content": "After initial access: maintain persistence, escalate privileges, move laterally, exfiltrate data. This is where real damage occurs."
+            "title": "Post-Exploitation",
+            "content": "Maintaining access and expanding control."
         },
         {
-          "title": "Why This Matters",
-          "content": "Understanding exploitation helps you think like an attacker. Penetration testers use these skills ethically to improve security."
+            "title": "Real-World Use",
+            "content": "Core skill in penetration testing."
         }
-      ],
+        ],
       "labs": [
         {
           "name": "Metasploit Introduction",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/metasploitintro)",
+          "url": "https://tryhackme.com/room/metasploitintro",
           "difficulty": "Medium"
         },
         {
           "name": "Blue (Windows Exploitation)",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/blue)",
+          "url": "https://tryhackme.com/room/blue",
           "difficulty": "Easy"
         },
         {
           "name": "Lame",
           "platform": "HackTheBox",
-          "url": "[app.hackthebox.com](https://app.hackthebox.com/machines/Lame)",
+          "url": "https://app.hackthebox.com/machines/Lame",
           "difficulty": "Easy"
         }
       ]
@@ -363,47 +363,47 @@
       "description": "Go from limited user to system administrator.",
       "theory": [
         {
-          "title": "Why Privilege Escalation?",
-          "content": "Initial access is often as a low-privilege user. Escalating to root/admin gives full system control: install backdoors, access all data, pivot to other systems."
+            "title": "Why PrivEsc?",
+            "content": "Turn low access into full system control."
         },
         {
-          "title": "Linux Privilege Escalation",
-          "content": "SUID binaries (programs running as owner). Sudo misconfigurations. Cron jobs with weak permissions. Kernel exploits. Writable /etc/passwd."
+            "title": "Linux Techniques",
+            "content": "SUID, sudo misconfig, cron jobs, weak permissions."
         },
         {
-          "title": "Windows Privilege Escalation",
-          "content": "Unquoted service paths. DLL hijacking. AlwaysInstallElevated. Token impersonation. Stored credentials. Kernel exploits."
+            "title": "Windows Techniques",
+            "content": "DLL hijacking, services, tokens, credentials."
         },
         {
-          "title": "Enumeration is Key",
-          "content": "Run LinPEAS/WinPEAS to automatically find escalation vectors. Manual checks: users, groups, processes, installed software, network connections."
+            "title": "Enumeration",
+            "content": "Always gather info before exploiting (LinPEAS/WinPEAS)."
         },
         {
-          "title": "GTFOBins & LOLBAS",
-          "content": "GTFOBins: Linux binaries that can be exploited for privilege escalation. LOLBAS: Windows Living Off The Land Binaries. Know these resources."
+            "title": "GTFOBins/LOLBAS",
+            "content": "Abusing built-in tools for escalation."
         },
         {
-          "title": "Why This Matters",
-          "content": "PrivEsc turns partial compromise into full control. It's a critical skill in penetration testing and understanding system hardening."
+            "title": "Real-World Use",
+            "content": "Critical for full compromise."
         }
-      ],
+        ],
       "labs": [
         {
           "name": "Linux PrivEsc",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/linuxprivesc)",
+          "url": "https://tryhackme.com/room/linuxprivesc",
           "difficulty": "Medium"
         },
         {
           "name": "Windows PrivEsc",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/windowsprivesc20)",
+          "url": "https://tryhackme.com/room/windowsprivesc20",
           "difficulty": "Medium"
         },
         {
           "name": "Linux PrivEsc Arena",
           "platform": "TryHackMe",
-          "url": "[tryhackme.com](https://tryhackme.com/room/dvwa)",
+          "url": "https://tryhackme.com/room/dvwa",
           "difficulty": "Medium"
         }
       ]

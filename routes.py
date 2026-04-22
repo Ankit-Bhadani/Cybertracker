@@ -9,6 +9,11 @@ main = Blueprint('main', __name__)
 @main.route('/')
 def dashboard():
     """Main dashboard showing current progress and next actions."""
+
+    print([
+        (lab.name, lab.completed)
+        for lab in Lab.query.all()
+    ])
     
     skills = Skill.query.order_by(Skill.order).all()
     progress = UserProgress.get_or_create()

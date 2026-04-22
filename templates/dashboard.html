@@ -38,7 +38,13 @@
             <div class="progress-bar">
                 <div class="progress-fill" style="width: {{ current_skill.progress_percent }}%"></div>
             </div>
-            <span class="progress-text">{{ current_skill.progress_percent }}% complete</span>
+            <span class="progress-text">
+                {% if current_skill.progress_percent == 0 %}
+                    Not started yet
+                {% else %}
+                    {{ current_skill.progress_percent }}% complete
+                {% endif %}
+            </span>
             <a href="{{ url_for('main.skill_detail', skill_id=current_skill.id) }}" class="btn btn-primary">Continue Learning →</a>
         </div>
     </section>
