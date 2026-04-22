@@ -1,0 +1,34 @@
+<h2>Dashboard</h2>
+
+<h3>Tasks</h3>
+<form method="POST" action="/add_task">
+    <input name="task" placeholder="New Task">
+    <button>Add</button>
+</form>
+
+<ul>
+{% for task in tasks %}
+    <li>
+        {{ task.task }} - {{ "Done" if task.completed else "Pending" }}
+        <a href="/complete_task/{{ task.id }}">Complete</a>
+    </li>
+{% endfor %}
+</ul>
+
+<h3>Daily Log</h3>
+<form method="POST" action="/log_day">
+    <input name="learned" placeholder="What did you learn?">
+    <input name="practiced" placeholder="What did you practice?">
+    <input name="difficulty" placeholder="1-5">
+    <button>Submit</button>
+</form>
+
+<h3>Outputs</h3>
+<form method="POST" action="/add_output">
+    <input name="name" placeholder="Project/Writeup name">
+    <select name="type">
+        <option value="project">Project</option>
+        <option value="writeup">Writeup</option>
+    </select>
+    <button>Add</button>
+</form>
